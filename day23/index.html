@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Listeners Demo</title>
+  <style>
+    #hoverBox {
+      width: 200px;
+      height: 100px;
+      background: lightgray;
+      margin: 10px 0;
+      text-align: center;
+      line-height: 100px;
+      border: 2px solid black;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Basic Click Event -->
+  <h2 id="heading">Hello World</h2>
+  <button id="changeTextBtn">Change Heading</button>
+  <br><br>
+
+  <!-- Mouseover + Mouseout -->
+  <div id="hoverBox">Hover Over Me</div>
+
+  <!-- Onchange Input Display -->
+  <input type="text" id="nameInput" placeholder="Type something...">
+  <p id="display"></p>
+
+  <!-- Log Event Type + Target -->
+  <button id="logTypeBtn">Log Event Type</button>
+  <button id="logTargetBtn">Log Event Target</button>
+
+  <!-- Prevent Default Link Behavior -->
+  <a href="https://google.com" id="myLink">Click Me (Link)</a>
+  <br><br>
+
+  <!-- Keydown Logger -->
+  <input type="text" id="keyInput" placeholder="Press any key">
+
+  <!-- Remove Event Listener -->
+  <button id="onceBtn">Click Once</button>
+
+  <script>
+    // Onload Alert
+    window.onload = () => {
+      alert("Page Loaded");
+    };
+
+    // Basic Click Event
+    document.getElementById("changeTextBtn").addEventListener("click", () => {
+      document.getElementById("heading").innerText = "Heading Changed!";
+    });
+
+    // Mouseover + Mouseout
+    const hoverBox = document.getElementById("hoverBox");
+    hoverBox.addEventListener("mouseover", () => {
+      hoverBox.style.backgroundColor = "lightblue";
+    });
+    hoverBox.addEventListener("mouseout", () => {
+      hoverBox.style.backgroundColor = "lightgray";
+    });
+
+    // Onchange Input Display
+    document.getElementById("nameInput").addEventListener("change", (e) => {
+      document.getElementById("display").innerText = "You typed: " + e.target.value;
+    });
+
+    // Log Event Type
+    document.getElementById("logTypeBtn").addEventListener("click", (event) => {
+      console.log("Event Type:", event.type);
+    });
+
+    // Log Event Target
+    document.getElementById("logTargetBtn").addEventListener("click", (event) => {
+      console.log("Event Target:", event.target);
+    });
+
+    // Prevent Default Link Behavior
+    document.getElementById("myLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      console.log("Link Clicked");
+    });
+
+    // Keydown Logger
+    document.getElementById("keyInput").addEventListener("keydown", (event) => {
+      console.log("Key pressed:", event.key);
+    });
+
+    // Remove Event Listener (run once)
+    const onceBtn = document.getElementById("onceBtn");
+    const handleClick = () => {
+      alert("This will run only once!");
+      onceBtn.removeEventListener("click", handleClick);
+    };
+    onceBtn.addEventListener("click", handleClick);
+  </script>
+</body>
+</html>
