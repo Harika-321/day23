@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f0f2f5;
+    }
+
+    .quiz-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    #next-btn {
+      background: #28a745;
+      display: none;
+    }
+
+    #next-btn:hover {
+      background: #1e7e34;
+    }
+
+    .hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h1 id="question">Welcome to the Quiz!</h1>
+    <div id="answer-buttons"></div>
+    <button id="next-btn" class="btn">Next</button>
+    <button id="start-btn" class="btn">Start Quiz</button>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("start-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const questionElement = document.getElementById("question");
+    const answerButtons = document.getElementById("answer-buttons");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questions = [
+      {
+        question: "Which language runs in a web browser?",
+        answers: [
+          { text: "Java", correct: false },
+          { text: "C", correct: false },
+          { text: "Python", correct: false },
+          { text: "JavaScript", correct: true }
+        ]
+      },
+      {
+        question: "What does CSS stand for?",
+        answers: [
+          { text: "Central Style Sheets", correct: false },
+          { text: "Cascading Style Sheets", correct: true },
+          { text: "Computer Style Sheets", correct: false },
+          { text: "Creative Style System", correct: false }
+        ]
+      },
+      {
+        question: "What does HTML stand for?",
+        answers: [
+          { text: "Hypertext Markup Language", correct: true },
+          { text: "Hypertext Makeup Language", correct: false },
+          { text: "Hyperloop Machine Language", correct: false },
+          { text: "Highlevel Text Language", correct: false }
+        ]
+      },
+      {
+        question: "Which year was JavaScript launched?",
+        answers: [
+          { text: "1996", correct: false },
+          { text: "1995", correct: true },
+          { text: "1994", correct: false },
+          { text: "1997", correct: false }
+        ]
+      }
+    ];
+
+    startBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        showScore();
+      }
+    });
+
+    function startQuiz() {
+      startBtn.classList.add("hide");
+      currentQuestionIndex = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = questions[currentQuestionIndex];
+      questionElement.innerText = currentQuestion.question;
+      currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerText = answer.text;
+        button.classList.add("btn");
+        button.addEventListener("click", () => selectAnswer(answer));
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextBtn.style.display = "none";
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(answer) {
+      if (answer.correct) {
+        score++;
+        alert("Correct!");
+      } else {
+        alert("Wrong!");
+      }
+      nextBtn.style.display = "block";
+    }
+
+    function showScore() {
+      resetState();
+      questionElement.innerText = `You scored ${score} out of ${questions.length}!`;
+      startBtn.innerText = "Restart Quiz";
+      startBtn.classList.remove("hide");
+    }
+  </script>
+
+</body>
+</html>
